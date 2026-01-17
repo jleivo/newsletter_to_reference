@@ -1,0 +1,2086 @@
+Delivered-To: juha@leivo.org
+Received: by 2002:a05:6f02:40a1:b0:113:db7b:9f4d with SMTP id m33csp4541133rcd;
+        Tue, 13 Jan 2026 14:41:17 -0800 (PST)
+X-Received: by 2002:a05:620a:710c:b0:8b2:e0ad:eb97 with SMTP id af79cd13be357-8c52fbdc490mr107013585a.83.1768344077545;
+        Tue, 13 Jan 2026 14:41:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1768344077; cv=none;
+        d=google.com; s=arc-20240605;
+        b=InA9FsPw2i7aqD8ygGmfMvjISgooa/KXZhj7+5rSrog0f0xhgSvuuxV1qQ2T0S8mmj
+         0Ckh9E8dB2+sQ/LYBg3eSy2LmTK5yT8PyFjuuZRDvzjMK1//YwB9ocZUoWf2+ZYBQE7Z
+         C47mPxKR+QvgT1WDiUUXhOReRwDNJ+SxQ97pm/3kX70mMdpuGSy4yIMdeej0eKb0USGm
+         3EJCd1hIHVNaUsPibrrAt8RahJB4asK1MQl1pG9fnBK8R6qhG47vj9VGQigkTt6XOrOe
+         gGBrIb1nASgvhqtXDob3jbt1h3Hn3WvwjLmnh6Xmc9VD5mOGoYrw/Nx/0vM0tgKJpPap
+         /EPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:precedence:list-unsubscribe-post:list-unsubscribe:feedback-id
+         :subject:message-id:mime-version:from:date:dkim-signature;
+        bh=HtdgDIZ0SJX58scb4SvbAE3wgR70XkpX1+Re0WzYxNA=;
+        fh=MmWhAcgChyxwd3FHIHl2RqXzokfLbsnjXmO31SCv/fc=;
+        b=LJXfpOudT95sXkqZHprge+5/SN0y2YSlLsNaIM5b20PzEJKpHTGJ7lytwEPcqJl6wo
+         9BNfQjaLFnxn/qvHAPcpEsZ9fiG0DOgLEdAUU1BgelMivuw16Zx1LsLriHesj2nEo9Zn
+         MGyESijN7b6OkqN0zA0LxD7ys7wxHfXrSU3+E36CO7WY2Gx4UwJdcDlQWfPlB8jvmCgZ
+         xyG8qgVKYoEB6pKXNM4XU2POhCm9CLWo84o/hf8e7Dh55I3z9/8X5wWZE7haKsORVEw+
+         daVT5EVGjczwC+g7NgecCZ2mL055CfF0I9p24lclImBdYewuTm7IWO5QYFN8qo5mvw3x
+         ygOA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@dailydoseofds.com header.s=cka header.b=oMIhudaR;
+       spf=pass (google.com: domain of bounces+47709432-920a-juha=leivo.org@ckespa.dailydoseofds.com designates 149.72.39.237 as permitted sender) smtp.mailfrom="bounces+47709432-920a-juha=leivo.org@ckespa.dailydoseofds.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=dailydoseofds.com
+Return-Path: <bounces+47709432-920a-juha=leivo.org@ckespa.dailydoseofds.com>
+Received: from o38.ck.n.convertkit.com (o38.ck.n.convertkit.com. [149.72.39.237])
+        by mx.google.com with ESMTPS id af79cd13be357-8c530c6e710si35485085a.670.2026.01.13.14.41.16
+        for <juha@leivo.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 13 Jan 2026 14:41:17 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+47709432-920a-juha=leivo.org@ckespa.dailydoseofds.com designates 149.72.39.237 as permitted sender) client-ip=149.72.39.237;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@dailydoseofds.com header.s=cka header.b=oMIhudaR;
+       spf=pass (google.com: domain of bounces+47709432-920a-juha=leivo.org@ckespa.dailydoseofds.com designates 149.72.39.237 as permitted sender) smtp.mailfrom="bounces+47709432-920a-juha=leivo.org@ckespa.dailydoseofds.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=dailydoseofds.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dailydoseofds.com;
+	h=content-type:date:from:mime-version:subject:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:from:subject:to;
+	s=cka; bh=HtdgDIZ0SJX58scb4SvbAE3wgR70XkpX1+Re0WzYxNA=;
+	b=oMIhudaR0O/AUGvyFiBYo8O+Ffocesy1mU80sTR4Kkb4yQEE7h/HF44bofrPPUAhE/OL
+	OZrdsy3fd8Ac9NEQG5hemo5XyEnLkhnnioPqx1lwkYJS3uKT97EmLpFliirTBD7bKQDHI4
+	wE7StcJbAyCDy/Pfj55XKWpyCx+nEWhv0=
+Received: by recvd-597759678c-v2nbm with SMTP id recvd-597759678c-v2nbm-1-6966CA0B-14
+	2026-01-13 22:41:15.204660776 +0000 UTC m=+2334769.062504838
+Received: from NDc3MDk0MzI (unknown)
+	by geopod-ismtpd-58 (SG) with HTTP
+	id P8OEHI9GRpKMX6VZg_iOnQ
+	Tue, 13 Jan 2026 22:41:15.114 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=0f17008e8b98280731eba600f14879b3196ab2dc1e57979689c2c2556fae
+Date: Tue, 13 Jan 2026 22:41:15 +0000 (UTC)
+From: Daily Dose of DS <avi@dailydoseofds.com>
+Mime-Version: 1.0
+Message-ID: <o8un9w604wcqh6xr27rivhqzd58rraohq4ell@convertkit-mail2.com>
+Subject: SNE vs. tSNE Algorithm
+Feedback-ID: 20360000:2021183:broadcast:CK
+List-Unsubscribe: 
+ <mailto:unsub+o8un9w604wcqh6xr27rivhqzd58rraohq4ell@convertkit-mail.com>,
+ =?us-ascii?Q?=3Chttps=3A=2F=2Ffff97757=2Eunsubscribe=2Econvertkit-mail2=2Ecom=2Fo8un9w604wc?=
+ =?us-ascii?Q?qh6xr27rivhqzd58rraohq4ell=3E?=
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Precedence: bulk
+X-Report-Abuse: <abuse@kit.com>
+X-Report-Spam: <abuse@kit.com>
+X-SG-EID: 
+ =?us-ascii?Q?u001=2E32Q5+n1OgZ8fJRK=2FtLFtWt+VFAJRWpkSGtLN6my+aPYWsSPtgY2lU0v2W?=
+ =?us-ascii?Q?7PwYLyyDwvVoyQII9=2F1q6NlIwO4H4fwTDgFQWUM?=
+ =?us-ascii?Q?OCXYfCA5yFDQPJ2ifbr4E70U8chX+ZEzFYbqYrp?=
+ =?us-ascii?Q?FuoLaDfDreyVpIi3Ayf+w076cX9JHIw7FsDPwDi?=
+ =?us-ascii?Q?JTArPQe1y2+sZk91srNBGAqnRz609lAlSnbEu0S?=
+ =?us-ascii?Q?5uOCmLGudQ5bcWvJJy6BdPbyWlR9rXaU4Vieomt?= =?us-ascii?Q?QbK2?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprBTLquV1ImzFIrgT?=
+ =?us-ascii?Q?SaJ3+RZ1S6j+v7E=2FTB=2FMUpakExXaxPG9szsL1cP?=
+ =?us-ascii?Q?hRLzXOBQ5wy12QYCUkYggaJLJWK5kSb0yD1BNVm?=
+ =?us-ascii?Q?kQ46IYDrLmJLpqw4kdQeOgDjgmgIl4O15+xOBzd?=
+ =?us-ascii?Q?z7JymsbIMhuVT8BeRt1YzmHVwI6nxfn9Ycfe4eH?=
+ =?us-ascii?Q?lxQHvnRCsZ+bLEA6V9rSKDYsJx6KOqK0ochhPBb?=
+ =?us-ascii?Q?37lptTCFfpMFp9BCrKvG12YMlhO2RheAcf9jV3h?=
+ =?us-ascii?Q?vo8x4Ugxkg2oAeDTTFA+M6ef702FI5v=2F1wESbr=2F?=
+ =?us-ascii?Q?VZSVnUFf0Sbt6IqQ2lMFWlESIUmzM9sBbQqtycW?=
+ =?us-ascii?Q?KiZFblJ4nM3wodY?=
+To: Leivo Juha Markus <juha@leivo.org>
+X-Entity-ID: u001.UrXisEvnxW6GGJqSljChlg==
+
+--0f17008e8b98280731eba600f14879b3196ab2dc1e57979689c2c2556fae
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+=E2=80=8BMaster Full-stack AI Engineering (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/wnh2hghqm9m5epc7/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbWVtYmVyc2h=
+pcC8=3D
+)=E2=80=8B
+
+----------------------
+In today's newsletter:
+----------------------
+
+* Train multi-step Agents for real-world tasks via GRPO.
+* SNE vs. tSNE Algorithm.
+* =E2=80=8BConnect any LLM to any MCP server=E2=80=8B
+
+TODAY'S ISSUE
+
+open source
+-----------
+
+-----------------------------------------------------------------
+=E2=80=8BTrain multi-step Agents for real-world tasks via GRPO (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/reh8hohmk9k2glb2/aHR0cHM6Ly9naXRodWIuY29tL09wZW5QaXBlL0FSVA=3D=3D
+)=E2=80=8B
+-----------------------------------------------------------------
+
+=E2=80=8B
+Agent Reinforcement Trainer (ART) is an open-source framework to
+train multi-step LLM agents for real-world tasks using GRPO.
+
+You just need a few lines of code. No manual rewards needed!
+
+Here=E2=80=99s what makes it powerful:
+
+* Works on ANY task
+* 2-3x faster development
+* Zero reward engineering
+* Most vLLM/HF models are supported
+* Learn from experience, just like humans
+
+The best part, it=E2=80=99s 100% open-source, and you can use it locally!
+
+=E2=80=8BYou can find the GitHub repo here =E2=86=92 (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/reh8hohmk9k2glb2/aHR0cHM6Ly9naXRodWIuY29tL09wZW5QaXBlL0FSVA=3D=3D
+)=E2=80=8B
+
+We=E2=80=99ll cover ART in a hands-on demo next week.
+
+machine learning
+----------------
+
+-----------------------------------------------------------------
+=E2=80=8BSNE vs. tSNE Algorithm (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/08hwh9h2n0no33bl/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vZm9ybXVsYXR=
+pbmctYW5kLWltcGxlbWVudGluZy10aGUtdC1zbmUtYWxnb3JpdGhtLWZyb20tc2NyYXRjaC8=3D
+)=E2=80=8B
+-----------------------------------------------------------------
+
+Yesterday, we discussed Early Exaggeration in the SNE algorithm.
+Today, let's continue that discussion to understand something
+else about it.
+
+The image on the left depicts the 2D projections of
+high-dimensional data using the SNE algorithm, and the one on the
+right depicts the 2D projections of the data using t-SNE:
+
+=E2=80=8B
+* Clusters with SNE are close, without any defined segregation.
+* Clusters with t-SNE are well separated.
+
+Today, let=E2=80=99s understand how exactly SNE differs from t-SNE.
+
+A brief about tSNE [RECAP]
+--------------------------
+
+First, let=E2=80=99s briefly understand how SNE works.
+
+The core objective is to project a given high-dimensional data
+into low-dimensions (mostly 2D) for visualisation.
+
+=E2=80=8B
+This is how we do it with the SNE algorithm:
+
+Step 1) For every point (i) in the given high-dimensional data,
+plot Euclidean distances to all other points (j), which gives you
+a Gaussian-like probability distribution. For instance, consider
+the dark red point marked on the left below. Other red points
+that are closer to it have a higher probability of being i=E2=80=98s
+neighbor than those that are far:
+
+=E2=80=8B
+The above step assigns a neighbourhood distribution to every data
+point.
+
+Step 2) Next, for every data point x=E1=B5=A2 in the given data (which is
+in high-dimensions), randomly initialize its counterpart y=E1=B5=A2 in 2D
+space. These will be our projections.
+
+=E2=80=8B
+Step 3) Just like we created a distribution of Euclidean
+distances using high-dimensional data in Step 1, we create a
+Gaussian distribution of this random data.
+
+Step 4) At this point, every data point (i) has a
+high-dimensional distribution and a random low-dimensional
+distribution. The objective is to match these two distributions
+so that the low-dimensional representation preserves the
+neighborhood structure of the high-dimensional data.
+
+=E2=80=8B
+* Using KL divergence as a loss function helps us achieve this.
+It measures how much information is lost when we use a
+distribution Q to approximate distribution P.
+
+=E2=80=8B
+* Ideally, we want to have the minimum loss value (which is
+zero), and this will be achieved when P=3DQ.
+
+=E2=80=8B
+The model can be trained using gradient descent, and eventually,
+it generates projections that preserve the local neighborhood
+structure of the original high-dimensional data.
+
+SNE results
+-----------
+
+The image below depicts a 2D visualization produced by the SNE
+algorithm on 256-dimensional handwritten digits:
+
+=E2=80=8B
+The projection looks good since properties like orientation,
+skew, and strokethickness vary smoothly across the space within
+each cluster (clarified below):
+
+=E2=80=8B
+But the issue is that the clusters produced by SNE are not well
+separated.
+
+=E2=80=8B
+This is also called the crowding problem.
+
+Solution implemented in t-SNE
+-----------------------------
+
+To eliminate this issue, t-SNE was proposed, short for
+=E2=80=9Ct-distributed Stochastic Neighbor Embedding (t-SNE).=E2=80=9D
+
+Here=E2=80=99s the difference.
+
+SNE uses a Gaussian distribution to define the low-dimensional
+probabilities. But we have already seen that it does not produce
+well-separated clusters.
+
+The reason is that in high-dimensional space, there=E2=80=99s plenty of
+room for points to spread out. But when we squeeze everything
+into 2D, that room disappears.
+
+Think of it like this: Imagine 100 people standing in a large
+hall (high-dimensional space). Now ask them to stand on a narrow
+sidewalk (2D space). Suddenly, everyone is cramped together.
+
+The Gaussian distribution makes this worse because its tails drop
+off quickly. Distant points in high dimensions get mapped to very
+small probabilities, so the algorithm doesn=E2=80=99t push them far
+enough apart in 2D.
+
+=E2=80=8B
+The solution is to use a distribution with heavier tails.
+
+The Student t-distribution is a perfect fit for it (shown as the
+red distribution).
+
+=E2=80=8B
+In simpler terms:
+
+* With a Gaussian, two points need to be close in 2D to have a
+moderate probability.
+* With a t-distribution, two points can be farther apart in 2D
+and still achieve the same probability
+* Notice the black horizontal line above to understand this
+(x-axis depicts distance).
+
+This flexibility is crucial since the t-distribution allows
+moderate-distance points to spread out farther in 2D while still
+satisfying the probability constraints.
+
+Close neighbors remain close, but everything else gets more room
+to spread out.
+
+The following image depicts the difference this change brings:
+
+=E2=80=8B
+As shown above:
+
+* SNE produces closely packed clusters.
+* t-SNE produces well-separated clusters.
+
+And that=E2=80=99s why the t-distribution is used in t-SNE.
+
+Beyond better cluster separation, the t-distribution offers
+computational advantages.
+
+Evaluating the density of a point under a Student t-distribution
+is faster than under a Gaussian because we avoid computing
+expensive exponentials.
+
+We went into much more detail in a beginner-friendly manner in
+the full article: Formulating and Implementing the t-SNE
+Algorithm From Scratch (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/08hwh9h2n0no33bl/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vZm9ybXVsYXR=
+pbmctYW5kLWltcGxlbWVudGluZy10aGUtdC1zbmUtYWxnb3JpdGhtLWZyb20tc2NyYXRjaC8=3D
+).=E2=80=8B (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/08hwh9h2n0no33bl/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vZm9ybXVsYXR=
+pbmctYW5kLWltcGxlbWVudGluZy10aGUtdC1zbmUtYWxnb3JpdGhtLWZyb20tc2NyYXRjaC8=3D
+)=E2=80=8B
+
+This article covers:
+
+* The limitations of PCA.
+* The entire end-to-end working of the SNE algorithm (an earlier
+version of t-SNE).
+* What does SNE try to optimize?
+* What are local and global structures?
+* Understanding the idea of perplexity visually.
+* The limitations of the SNE algorithm.
+* How is t-SNE different from SNE?
+* Advanced optimization methods used in t-SNE.
+* Implementing the entire t-SNE algorithm by only using NumPy.
+* A practice Jupyter notebook for you to implement t-SNE
+yourself.
+* Understanding some potential gaps in t-SNE and how to possibly
+improve it.
+* PCA vs. t-SNE comparison.
+* Limitations of t-SNE.
+* Why is perplexity the most important hyperparameter of t-SNE?
+* Important takeaways for using t-SNE.
+
+Similar to this, we also formulated the PCA algorithm from
+scratch here: =E2=80=8BFormulating the PCA Algorithm From Scratch =E2=86=92=
+=E2=80=8B (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/8ghqhohowew0mrbk/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vZm9ybXVsYXR=
+pbmctdGhlLXByaW5jaXBhbC1jb21wb25lbnQtYW5hbHlzaXMtYWxnb3JpdGhtLWZyb20tc2NyYX=
+RjaC8=3D
+)=E2=80=8B
+
+=F0=9F=91=89 Over to you: Can you identify a bottleneck in the t-SNE
+algorithm?
+
+MCP
+---
+
+-----------------------------------------------------------------
+=E2=80=8BConnect any LLM to any MCP server (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/vqh3hrhom2mxzqhg/aHR0cHM6Ly9naXRodWIuY29tL21jcC11c2UvbWNwLXVzZQ=3D=
+=3D
+)=E2=80=8B
+-----------------------------------------------------------------
+
+Most developers interact with MCPs only via Claude/Cursor.
+
+But you can also connect your regular LLMs to an MCP server.
+
+=E2=80=8Bmcp-use (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/vqh3hrhom2mxzqhg/aHR0cHM6Ly9naXRodWIuY29tL21jcC11c2UvbWNwLXVzZQ=3D=
+=3D
+) (open-source) lets you connect any LLM to any MCP server &
+build custom MCP Agents, without using closed-source apps like
+Cursor/Claude.
+
+Below, we connected Stagehand MCP to Qwen 3 for browser access.
+
+=E2=80=8B
+This requires just three simple steps:
+
+* Import the MCPAgent and MCPClient classes from mcp-use.
+* Define MCP config (like you do in Cursor/Claude).
+* Create an Agent by specifying the LLM and the Client created
+using the MCP config.
+
+Done!
+
+Now, when you run the Agent, it will invoke the MCP tools just as
+Agents in Cursor/Claude do.
+
+Key features of mcp-use:
+
+* Compatible with Ollama, LangChain, etc.
+* Run MCP servers in a sandboxed environment.
+* Connect to multiple MCP servers simultaneously.
+* Perform asynchronous streaming of Agent's output.
+* Restrict specific tools from the MCP server if needed.
+* Use the built-in debugging mode to diagnose any issues.
+
+Moreover, one of the latest updates also lets you display MCP
+outputs as visual elements:
+
+=E2=80=8B
+The way mcp-use implements this is that you can create React
+components that automatically:
+
+* Register as MCP tools (callable by Claude/ChatGPT)
+* Render as interactive widgets in ChatGPT
+* Support a full React ecosystem (Tailwind, libraries, hooks)
+* Hot reload during development
+
+We'll cover this in more detail in a hands-on demo early next
+week. We have built a UI-rich MCP Amazon Support Agent that
+scrapes Amazon Listings and displays them with insights right
+inside ChatGPT:
+
+=E2=80=8B
+In the meantime:
+
+* =E2=80=8BYou can learn more UI widgets in the docs here =E2=86=92 (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/l2hehmhlq5q08pu6/aHR0cHM6Ly9tY3AtdXNlLmNvbS9kb2NzL3R5cGVzY3JpcHQvc2V=
+ydmVyL3VpLXdpZGdldHM=3D
+)=E2=80=8B
+* =E2=80=8BHere=E2=80=99s the mcp-use GitHub repo =E2=86=92 (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/vqh3hrhom2mxzqhg/aHR0cHM6Ly9naXRodWIuY29tL21jcC11c2UvbWNwLXVzZQ=3D=
+=3D
+)=E2=80=8B
+
+Thanks for reading!
+
+THAT'S A WRAP
+
+NO-FLUFF RESOURCES TO...
+------------------------
+
+-----------------------------------------------------------------
+=E2=80=8BSucceed in AI Engineering roles (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/m2h7h5h32k2gdrim/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbWVtYmVyc2h=
+pcA=3D=3D
+)=E2=80=8B
+-----------------------------------------------------------------
+
+=E2=80=8B
+All businesses care about impact. That=E2=80=99s it!
+
+* Can you reduce costs?
+* Drive revenue?
+* Can you scale ML models?
+* Predict trends before they happen?
+
+We have discussed several other topics (with implementations) in
+the past that align with such topics.
+
+-->Master full-stack AI engineering (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/m2h7h5h32k2gdrim/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbWVtYmVyc2h=
+pcA=3D=3D
+)
+Master full-stack AI engineering (
+https://www.dailydoseofds.com/membership )Here are some of them:
+
+=E2=80=8B
+* Learn MLOps from first principles to production in this crash
+course with 18 parts =E2=86=92 (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/dpheh0hedzd4pzhm/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbWxvcHMtY3J=
+hc2gtY291cnNlLXBhcnQtMS8=3D
+)=E2=80=8B
+* Learn everything about MCPs in this crash course with 9 parts =E2=86=92
+(
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/e0hph7h7m9mprpt8/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbW9kZWwtY29=
+udGV4dC1wcm90b2NvbC1jcmFzaC1jb3Vyc2UtcGFydC0xLw=3D=3D
+)=E2=80=8B
+* Learn how to build Agentic systems in a crash course with 14
+parts (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/7qh7h8h9dvdkn6bz/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vYWktYWdlbnR=
+zLWNyYXNoLWNvdXJzZS1wYXJ0LTEtd2l0aC1pbXBsZW1lbnRhdGlvbi8=3D
+).
+* Learn how to build real-world RAG apps, evaluate, and scale
+them in this crash course (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/owhkhqhwx3xkqnbv/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vYS1jcmFzaC1=
+jb3Vyc2Utb24tYnVpbGRpbmctcmFnLXN5c3RlbXMtcGFydC0xLXdpdGgtaW1wbGVtZW50YXRpb2=
+5zLw=3D=3D
+).
+* Learn sophisticated graph architectures and how to train them
+on graph data in this crash course (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/z2hghnhe5954lrtp/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vYS1jcmFzaC1=
+jb3Vyc2Utb24tZ3JhcGgtbmV1cmFsLW5ldHdvcmtzLWltcGxlbWVudGF0aW9uLWluY2x1ZGVkLw=
+=3D=3D
+).
+* So many real-world NLP systems rely on pairwise context
+scoring. Learn scalable approaches here (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/p8heh9h4rkr3qlaq/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vYmktZW5jb2R=
+lcnMtYW5kLWNyb3NzLWVuY29kZXJzLWZvci1zZW50ZW5jZS1wYWlyLXNpbWlsYXJpdHktc2Nvcm=
+luZy1wYXJ0LTEv
+).
+* Learn how to run large models on small devices using
+Quantization techniques (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/x0hph6hek8krq7s5/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vcXVhbnRpemF=
+0aW9uLW9wdGltaXplLW1sLW1vZGVscy10by1ydW4tdGhlbS1vbi10aW55LWhhcmR3YXJlLw=3D=
+=3D
+).
+* Learn how to generate prediction intervals or sets with strong
+statistical guarantees for increasing trust using Conformal
+Predictions (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/6qheh8hlxvxk9pao/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vY29uZm9ybWF=
+sLXByZWRpY3Rpb25zLWJ1aWxkLWNvbmZpZGVuY2UtaW4teW91ci1tbC1tb2RlbHMtcHJlZGljdG=
+lvbnMv
+).
+* Learn how to identify causal relationships and answer business
+questions using causal inference in this crash course (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/kkhmh6hnzgzdxlul/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vYS1jcmFzaC1=
+jb3Vyc2Utb24tY2F1c2FsaXR5LXBhcnQtMS8=3D
+).
+* Learn how to scale and implement ML model training in this
+practical guide (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/58hvh7hg3p3v6gc6/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vaG93LXRvLXN=
+jYWxlLW1vZGVsLXRyYWluaW5nLw=3D=3D
+).
+* Learn techniques to reliably test new models in production (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/25h2hoh3lrlvm4t3/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vNS1tdXN0LWt=
+ub3ctd2F5cy10by10ZXN0LW1sLW1vZGVscy1pbi1wcm9kdWN0aW9uLWltcGxlbWVudGF0aW9uLW=
+luY2x1ZGVkLw=3D=3D
+).
+* Learn how to build privacy-first ML systems using Federated
+Learning (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/qvh8h7hdege7knil/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vZmVkZXJhdGV=
+kLWxlYXJuaW5nLWEtY3JpdGljYWwtc3RlcC10b3dhcmRzLXByaXZhY3ktcHJlc2VydmluZy1tYW=
+NoaW5lLWxlYXJuaW5nLw=3D=3D
+).
+* Learn 6 techniques with implementation to compress ML models (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/g3hnh5hmg7gdqxbr/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbW9kZWwtY29=
+tcHJlc3Npb24tYS1jcml0aWNhbC1zdGVwLXRvd2FyZHMtZWZmaWNpZW50LW1hY2hpbmUtbGVhcm=
+5pbmcv
+).
+
+-->Master full-stack AI engineering (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/m2h7h5h32k2gdrim/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbWVtYmVyc2h=
+pcA=3D=3D
+)
+Master full-stack AI engineering (
+https://www.dailydoseofds.com/membership )All these resources
+will help you cultivate key skills that businesses and companies
+care about the most.
+
+=E2=80=8B
+
+SPONSOR US
+----------
+
+-------------------------------------
+ADVERTISE TO 900k+ Data Professionals
+-------------------------------------
+
+Our newsletter puts your products and services directly in front
+of an audience that matters =E2=80=94 thousands of leaders, senior data
+scientists, machine learning engineers, data analysts, etc.,
+around the world.
+
+Get in touch today by replying to this email.
+
+Today=E2=80=99s email was brought to you by Avi Chawla and Akshay
+Pachaar.
+
+=E2=80=8BUpdate your profile (
+https://preferences.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4=
+ell
+) | Unsubscribe (
+https://fff97757.unsubscribe.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd=
+58rraohq4ell
+)=E2=80=8B
+
+Looking for more? Unlock our premium DS/ML resources (
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/wnh2hghqm9m5epc7/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbWVtYmVyc2h=
+pcC8=3D
+).
+
+=E2=80=8B
+
+=C2=A9 2026 Daily Dose of Data Science
+--0f17008e8b98280731eba600f14879b3196ab2dc1e57979689c2c2556fae
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html>
+<html style=3D"line-height:1.5">
+<head>
+<style>.ck-link { text-decoration: underline; }</style>
+<style>.ck-link { text-decoration: underline; }</style>
+<style>@media only screen { .email * { word-break: break-word; } }
+@media screen and (max-width: 384px) { .mail-message-content { width: 414px=
+ !important; } }
+@media only screen { .email * { word-break: break-word; } }
+@media screen and (max-width: 384px) { .mail-message-content { width: 414px=
+ !important; } }
+@media only screen{body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-s=
+ize-adjust:100%;}}
+@media only screen{*{-webkit-font-smoothing:antialiased;-moz-osx-font-smoot=
+hing:grayscale;}}
+@media only screen and (max-width:600px){.email-container{padding:0 !import=
+ant;}}
+@media only screen and (max-width:600px) { .ck-padding-left-none { padding-=
+left:0px !important; } .ck-padding-right-none { padding-right:0px !importan=
+t; } .ck-padding-left-mobile-friendly { padding-left:18px !important; } .ck=
+-padding-right-mobile-friendly { padding-right:18px !important; }  }
+@media only screen and (max-width:600px) { .ck-mobile-font-size { font-size=
+:50px !important; }  }
+@media only screen and (max-width:600px) { .ck-mobile-font-size { font-size=
+:50px !important; }  }
+@media only screen and (max-width:600px) { .ck-mobile-font-size { font-size=
+:50px !important; }  }
+@media only screen and (max-width:600px) { .ck-mobile-font-size { font-size=
+:50px !important; }  }
+@media only screen and (max-width:600px) { .ck-layout-block.ck-layout-stack=
+ td { display:block !important;width:100% !important;padding:0 !important; =
+} .ck-column.ck-column-stack { margin-bottom:32px !important; } .ck-padding=
+-3-top-mobile-friendly { padding-top:12px !important; } .ck-padding-3-right=
+-mobile-friendly { padding-right:12px !important; } .ck-padding-3-bottom-mo=
+bile-friendly { padding-bottom:12px !important; } .ck-padding-3-left-mobile=
+-friendly { padding-left:12px !important; }  }
+@media only screen and (max-width:600px) { .ck-mobile-font-size { font-size=
+:50px !important; }  }
+@media only screen and (max-width:600px) { .ck-mobile-font-size { font-size=
+:50px !important; }  }
+@media only screen and (max-width:600px) { .ck-mobile-font-size { font-size=
+:50px !important; }  }</style>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+</head>
+<body style=3D"margin:0;padding:0;-webkit-font-smoothing:antialiased;-ms-te=
+xt-size-adjust:100%;-webkit-text-size-adjust:100%;line-height:1.5">
+<div id=3D"preview-text">
+          <span style=3D"display: none; max-height: 0; overflow: hidden;">
+            Key differences, explained graphically and visually.
+          </span>
+
+          <span style=3D"display: none; max-height: 0; overflow: hidden;">
+            =E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=
+=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=E2=80=87=CD=8F=C2=
+=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=
+=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=
+=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=
+=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=
+=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=
+=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=
+=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=
+=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=
+=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=
+=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=
+=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=
+=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD=C2=AD
+          </span>
+        </div>
+<div style=3D"background-color:#ffffff"><table role=3D"presentation" cellpa=
+dding=3D"0" cellspacing=3D"0" class=3D"email" style=3D"border-collapse:sepa=
+rate;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;background:#=
+ffffff !important;width:100%" bgcolor=3D"#ffffff"><tbody><tr>
+<td style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertical-align:top">=
+<div class=3D"email-container normal" style=3D"padding-top:0;padding-left:0=
+;padding-bottom:30px;padding-right:0;margin:0 auto;max-width:100%"><table c=
+ellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#ffffff" style=3D"border-coll=
+apse:separate;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;wid=
+th:100%;margin:0 auto;background-color:#ffffff"><tbody><tr><td style=3D"mso=
+-table-lspace:0pt;mso-table-rspace:0pt;vertical-align:top">
+<div class=3D"ck-section" style=3D"margin:0px auto 6px auto"><center>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separat=
+e;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;marg=
+in:0 auto;max-width:520px"><tbody><tr>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+<td width=3D"520" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertic=
+al-align:top;border-radius:0px;box-sizing:border-box;mso-padding-alt:0px 0p=
+x 0px 0px" bgcolor=3D"transparent"><div class=3D"ck-inner-section ck-paddin=
+g-left-none ck-padding-right-none" style=3D"padding:0px 0px 0px 0px"><div s=
+tyle=3D"margin-left:auto;margin-right:auto"><p style=3D"margin:1em 0;font-f=
+amily:'Lucida Grande', Verdana, -apple-system, BlinkMacSystemFont, sans-ser=
+if;font-size:8px;color:#353535;font-weight:400;letter-spacing:-1.2px;line-h=
+eight:1.3;text-align:center;margin-top:0;margin-bottom:0" class=3D"">=E2=80=
+=8B<a href=3D"https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr2=
+7rivhqzd58rraohq4ell/wnh2hghqm9m5epc7/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb=
+20vbWVtYmVyc2hpcC8=3D" target=3D"_blank" class=3D"ck-link" rel=3D"noopener =
+noreferrer" style=3D"color:#255bee" url-id=3D"1823621657"><span style=3D"fo=
+nt-size:18px"><strong>Master Full-stack AI Engineering</strong></span></a>=
+=E2=80=8B</p></div></div></td>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+</tr></tbody></table>
+<div><!--[if mso]><br /><br /><![endif]--></div>
+</center></div>
+<div class=3D"ck-section" style=3D"margin:0px auto 11px auto"><center>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separat=
+e;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;marg=
+in:0 auto;max-width:655px"><tbody><tr>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+<td width=3D"655" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertic=
+al-align:top;border-radius:0px;box-sizing:border-box;mso-padding-alt:0px 0p=
+x 0px 0px"><div class=3D"ck-inner-section ck-padding-left-none ck-padding-r=
+ight-none" style=3D"padding:0px 0px 0px 0px"><div style=3D"margin-left:auto=
+;margin-right:auto"><table width=3D"100%" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0" style=3D"border-collapse:separate;line-height:1.5;mso-table=
+-lspace:0pt;mso-table-rspace:0pt;text-align:center;table-layout:fixed;float=
+:none" class=3D"email-image"><tbody><tr><td align=3D"center" style=3D"mso-t=
+able-lspace:0pt;mso-table-rspace:0pt;vertical-align:top"><figure style=3D"m=
+argin:1em 0;margin-top:0;margin-bottom:0;margin-left:0;margin-right:0;max-w=
+idth:640px;width:100%"><div style=3D"display:block"><img src=3D"https://emb=
+ed.filekitcdn.com/e/k7YHPN24SoxyM8nGKZnDxa/rNciaixq823mo9bLJ3sQgg" width=3D=
+"640" height=3D"auto" style=3D"border:0 none;display:block;border:0;height:=
+auto;line-height:100%;outline:none;-webkit-text-decoration:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic;max-width:100%;border-radius:15px =
+15px 15px 15px;width:640px;height:auto;object-fit:contain"></div></figure><=
+/td></tr></tbody></table></div></div></td>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+</tr></tbody></table>
+<div><!--[if mso]><br /><br /><![endif]--></div>
+</center></div>
+<div class=3D"ck-section" style=3D"margin:0px auto 20px auto"><center>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separat=
+e;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;marg=
+in:0 auto;max-width:640px"><tbody><tr>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+<td width=3D"640" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertic=
+al-align:top;border-radius:6px 6px 6px 6px;border:solid 2px #000000;box-siz=
+ing:border-box;mso-padding-alt:0px 12px 0px 12px"><div class=3D"ck-inner-se=
+ction ck-padding-left-mobile-friendly ck-padding-right-mobile-friendly" sty=
+le=3D"padding:0px 12px 0px 12px"><div style=3D"margin-left:auto;margin-righ=
+t:auto">
+<h2 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-size:1.5em;margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:18px;color:#1a1a1a;font-weight:400;line-height:1.5;margin-top:=
+1px;margin-bottom:10px" class=3D""><strong>In today's newsletter:</strong><=
+/h2>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:16px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Train multi-step Agents for real-world tasks via GRPO.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>SNE vs. tSNE Algorithm.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>=E2=80=8BConnect any LLM to any MCP server=E2=80=8B</span></li>
+</ul>
+</div></div></td>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+</tr></tbody></table>
+<div><!--[if mso]><br /><br /><![endif]--></div>
+</center></div>
+<div class=3D"ck-section" style=3D"margin:15px auto 15px auto"><center>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separat=
+e;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;marg=
+in:0 auto;max-width:640px"><tbody><tr>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+<td width=3D"640" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertic=
+al-align:top;background-color:#000000;border-radius:6px 6px 6px 6px;border:=
+solid 2px #000000;box-sizing:border-box;mso-padding-alt:0px 12px 0px 12px" =
+bgcolor=3D"#000000"><div class=3D"ck-inner-section ck-padding-left-mobile-f=
+riendly ck-padding-right-mobile-friendly" style=3D"padding:0px 12px 0px 12p=
+x"><div style=3D"margin-left:auto;margin-right:auto;max-width:640px"><p sty=
+le=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, serif;fon=
+t-size:25px;color:#ffffff;font-weight:400;line-height:1.5;text-align:center=
+;margin-top:0;margin-bottom:0" class=3D""><strong><span style=3D"padding-to=
+p:0.1em;padding-bottom:0.1em;background-color:#000000;border-radius:3px">TO=
+DAY'S ISSUE</span></strong></p></div></div></td>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+</tr></tbody></table>
+<div><!--[if mso]><br /><br /><![endif]--></div>
+</center></div>
+<div class=3D"ck-section" style=3D"margin:0px auto 20px auto"><center>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separat=
+e;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;marg=
+in:0 auto;max-width:640px"><tbody><tr>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+<td width=3D"640" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertic=
+al-align:top;border-radius:6px 6px 6px 6px;border:solid 2px #000000;box-siz=
+ing:border-box;mso-padding-alt:0px 12px 0px 12px"><div class=3D"ck-inner-se=
+ction ck-padding-left-mobile-friendly ck-padding-right-mobile-friendly" sty=
+le=3D"padding:0px 12px 0px 12px"><div style=3D"margin-left:auto;margin-righ=
+t:auto">
+<h3 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-size:1.17em;margin:1em 0;font-family:-apple-system, BlinkMacSystemFont, sa=
+ns-serif;font-size:15px;color:#838383;font-weight:400;line-height:1.5;text-=
+transform:uppercase;margin-top:9px;margin-bottom:0" class=3D""><strong>open=
+ source</strong></h3>
+<h2 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-size:1.5em;margin:1em 0;font-family:Arial, -apple-system, BlinkMacSystemFo=
+nt, sans-serif;font-size:22px;color:#1a1a1a;font-weight:400;line-height:1.5=
+;margin-top:1px;margin-bottom:10px" class=3D"">=E2=80=8B<a href=3D"https://=
+fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/r=
+eh8hohmk9k2glb2/aHR0cHM6Ly9naXRodWIuY29tL09wZW5QaXBlL0FSVA=3D=3D" target=3D=
+"_blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"color:#255b=
+ee" url-id=3D"1823621658"><strong>Train multi-step Agents for real-world ta=
+sks via GRPO</strong></a>=E2=80=8B</h2>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!Ji8K!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7f5=
+5f5e0-e72b-4537-ae73-8e6b0814d3e7_1127x824.png" alt=3D"" width=3D"800" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Agent Reinforcement Trainer (ART) is an open-source framework=
+ to train multi-step LLM agents for real-world tasks using GRPO.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">You just need a few lines of code. No manual rewards needed!<=
+/p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Here=E2=80=99s what makes it powerful:</p>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Works on ANY task</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>2-3x faster development</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Zero reward engineering</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Most vLLM/HF models are supported</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn from experience, just like humans</span></li>
+</ul>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The best part, it=E2=80=99s 100% open-source, and you can use=
+ it locally!</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">=E2=80=8B<a href=3D"https://fff97757.click.convertkit-mail2.c=
+om/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/reh8hohmk9k2glb2/aHR0cHM6Ly9naXRod=
+WIuY29tL09wZW5QaXBlL0FSVA=3D=3D" target=3D"_blank" class=3D"ck-link" rel=3D=
+"noopener noreferrer" style=3D"color:#255bee" url-id=3D"1823621658"><strong=
+>You can find the GitHub repo here =E2=86=92</strong></a>=E2=80=8B</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">We=E2=80=99ll cover ART in a hands-on demo next week.</p>
+</div></div></td>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+</tr></tbody></table>
+<div><!--[if mso]><br /><br /><![endif]--></div>
+</center></div>
+<div class=3D"ck-section" style=3D"margin:0px auto 20px auto"><center>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separat=
+e;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;marg=
+in:0 auto;max-width:640px"><tbody><tr>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+<td width=3D"640" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertic=
+al-align:top;border-radius:6px 6px 6px 6px;border:solid 2px #000000;box-siz=
+ing:border-box;mso-padding-alt:0px 12px 0px 12px"><div class=3D"ck-inner-se=
+ction ck-padding-left-mobile-friendly ck-padding-right-mobile-friendly" sty=
+le=3D"padding:0px 12px 0px 12px"><div style=3D"margin-left:auto;margin-righ=
+t:auto">
+<h3 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-size:1.17em;margin:1em 0;font-family:-apple-system, BlinkMacSystemFont, sa=
+ns-serif;font-size:15px;color:#838383;font-weight:400;line-height:1.5;text-=
+transform:uppercase;margin-top:9px;margin-bottom:0" class=3D""><strong>mach=
+ine learning</strong></h3>
+<h2 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-size:1.5em;margin:1em 0;font-family:Arial, -apple-system, BlinkMacSystemFo=
+nt, sans-serif;font-size:22px;color:#1a1a1a;font-weight:400;line-height:1.5=
+;margin-top:1px;margin-bottom:10px" class=3D"">=E2=80=8B<a href=3D"https://=
+fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/0=
+8hwh9h2n0no33bl/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vZm9ybXVsYXRpbmctYW5=
+kLWltcGxlbWVudGluZy10aGUtdC1zbmUtYWxnb3JpdGhtLWZyb20tc2NyYXRjaC8=3D" target=
+=3D"_blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"color:#2=
+55bee" url-id=3D"1823621659"><strong>SNE vs. tSNE Algorithm</strong></a>=E2=
+=80=8B</h2>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Yesterday, we discussed Early Exaggeration in the SNE algorit=
+hm. Today, let's continue that discussion to understand something else abou=
+t it.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The image on the left depicts the 2D projections of high-dime=
+nsional data using the SNE algorithm, and the one on the right depicts the =
+2D projections of the data using t-SNE:</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!QmMz!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffa5=
+1bd76-a5aa-47d9-80ec-912b0aea2b77_1025x545.png" alt=3D"" width=3D"800" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Clusters with SNE are close, without any defined segregation.</span=
+></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Clusters with t-SNE are well separated.</span></li>
+</ul>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Today, let=E2=80=99s understand how exactly SNE differs from =
+t-SNE.</p>
+<hr style=3D"margin:36px 0;border:0;height:1px;background:#eee">
+<h4 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-family:Charter, Georgia, Times New Roman, serif;font-size:18px;color:#1a1a=
+1a;font-weight:700;line-height:1.5;margin-bottom:10px" class=3D""><strong>A=
+ brief about tSNE [RECAP]</strong></h4>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">First, let=E2=80=99s briefly understand how SNE works.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The core objective is to project a given high-dimensional dat=
+a into low-dimensions (mostly 2D) for visualisation.</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!KEGq!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5b5=
+48e9c-9147-4709-9289-29827b735b7b_2400x848.png" alt=3D"" width=3D"800" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">This is how we do it with the SNE algorithm:</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Step 1) For every point (<code>i</code>) in the given high-di=
+mensional data, plot Euclidean distances to all other points (<code>j</code=
+>), which gives you a Gaussian-like probability distribution. For instance,=
+ consider the dark red point marked on the left below. Other red points tha=
+t are closer to it have a higher probability of being <code>i</code>=E2=80=
+=98s neighbor than those that are far:</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!5t10!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0c7=
+ec6b8-b087-4212-b8b7-b2368c80778a_2400x784.png" alt=3D"" width=3D"800" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The above step assigns a neighbourhood distribution to every =
+data point.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Step 2) Next, for every data point x=E1=B5=A2 in the given da=
+ta (which is in high-dimensions), randomly initialize its counterpart y=E1=
+=B5=A2 in 2D space. These will be our projections.</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:460px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!3TCz!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7d3=
+3c006-96b0-4694-9f8b-ee9eb627dcf9_2316x1476.png" alt=3D"" width=3D"460" hei=
+ght=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line=
+-height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none=
+;-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4p=
+x;width:460px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Step 3) Just like we created a distribution of Euclidean dist=
+ances using high-dimensional data in Step 1, we create a <strong>Gaussian</=
+strong> distribution of this random data.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Step 4) At this point, every data point (i) has a high-dimens=
+ional distribution and a random low-dimensional distribution. The objective=
+ is to match these two distributions so that the low-dimensional representa=
+tion preserves the neighborhood structure of the high-dimensional data.</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!w1_c!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F61b=
+046c3-a444-438d-a60e-f7c70131872b_2400x497.png" alt=3D"" width=3D"800" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0"><li class=3D"list_item" style=3D"padding=
+:0 0 0 1em;margin:0;margin-left:1em"><span>Using KL divergence as a loss fu=
+nction helps us achieve this. It measures how much information is lost when=
+ we use a distribution <code>Q</code> to approximate distribution <code>P</=
+code>.</span></li></ul>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!IHpZ!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8cd=
+f79f2-0e92-4316-9076-02e520cc9fb9_1191x246.png" alt=3D"" width=3D"800" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0"><li class=3D"list_item" style=3D"padding=
+:0 0 0 1em;margin:0;margin-left:1em"><span>Ideally, we want to have the min=
+imum loss value (which is zero), and this will be achieved when <code>P=3DQ=
+</code>.</span></li></ul>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!PBU1!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3a9=
+c2e88-74ac-472f-bc47-d3f9790ffd2b_1615x393.png" alt=3D"" width=3D"800" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The model can be trained using gradient descent, and eventual=
+ly, it generates projections that preserve the local neighborhood structure=
+ of the original high-dimensional data.</p>
+<hr style=3D"margin:36px 0;border:0;height:1px;background:#eee">
+<h4 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-family:Charter, Georgia, Times New Roman, serif;font-size:18px;color:#1a1a=
+1a;font-weight:700;line-height:1.5;margin-bottom:10px" class=3D"">SNE resul=
+ts</h4>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The image below depicts a 2D visualization produced by the SN=
+E algorithm on 256-dimensional handwritten digits:</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!vL_1!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7e8=
+4aad8-d135-4bdc-90dc-ecf8096582b4_1456x838.png" alt=3D"" width=3D"800" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The projection looks good since properties like orientation, =
+skew, and strokethickness vary smoothly across the space within each cluste=
+r (clarified below):</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!lz8b!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F18e=
+11424-dd22-4fa5-a6d0-7e45b045ac26_1456x954.png" alt=3D"" width=3D"800" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">But the issue is that the clusters produced by SNE are not we=
+ll separated.</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!-iCP!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F252=
+e30aa-67fd-4f5b-a4fa-8f2bd3533775_1456x1015.png" alt=3D"" width=3D"800" hei=
+ght=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line=
+-height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none=
+;-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4p=
+x;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">This is also called the crowding problem.</p>
+<h4 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-family:Charter, Georgia, Times New Roman, serif;font-size:18px;color:#1a1a=
+1a;font-weight:700;line-height:1.5;margin-bottom:10px" class=3D"">Solution =
+implemented in t-SNE</h4>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">To eliminate this issue, t-SNE was proposed, short for =E2=80=
+=9Ct-distributed Stochastic Neighbor Embedding (t-SNE).=E2=80=9D</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Here=E2=80=99s the difference.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">SNE uses a Gaussian distribution to define the low-dimensiona=
+l probabilities. But we have already seen that it does not produce well-sep=
+arated clusters.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The reason is that in high-dimensional space, there=E2=80=99s=
+ plenty of room for points to spread out. But when we squeeze everything in=
+to 2D, that room disappears.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Think of it like this: Imagine 100 people standing in a large=
+ hall (high-dimensional space). Now ask them to stand on a narrow sidewalk =
+(2D space). Suddenly, everyone is cramped together.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The Gaussian distribution makes this worse because its tails =
+drop off quickly. Distant points in high dimensions get mapped to very smal=
+l probabilities, so the algorithm doesn=E2=80=99t push them far enough apar=
+t in 2D.</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:398px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!Y-pl!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2f8=
+884cd-44c7-4bc3-b41a-7a53b18c3a32_1136x588.png" alt=3D"" width=3D"398" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:398px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The solution is to use a distribution with heavier tails.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The Student t-distribution is a perfect fit for it (shown as =
+the red distribution).</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!fQe6!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdb7=
+86b68-be37-4b00-98cb-0d00a2e637ee_2216x1208.png" alt=3D"" width=3D"800" hei=
+ght=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line=
+-height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none=
+;-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4p=
+x;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">In simpler terms:</p>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>With a Gaussian, two points need to be close in 2D to have a modera=
+te probability.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>With a t-distribution, two points can be farther apart in 2D and st=
+ill achieve the same probability</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Notice the black horizontal line above to understand this (x-axis d=
+epicts distance).</span></li>
+</ul>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">This flexibility is crucial since the t-distribution allows m=
+oderate-distance points to spread out farther in 2D while still satisfying =
+the probability constraints. </p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Close neighbors remain close, but everything else gets more r=
+oom to spread out.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The following image depicts the difference this change brings=
+:</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!QmMz!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffa5=
+1bd76-a5aa-47d9-80ec-912b0aea2b77_1025x545.png" alt=3D"" width=3D"800" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">As shown above:</p>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>SNE produces closely packed clusters.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>t-SNE produces well-separated clusters.</span></li>
+</ul>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">And that=E2=80=99s why the t-distribution is used in t-SNE.</=
+p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Beyond better cluster separation, the t-distribution offers c=
+omputational advantages.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Evaluating the density of a point under a Student t-distribut=
+ion is faster than under a Gaussian because we avoid computing expensive ex=
+ponentials.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">We went into much more detail in a beginner-friendly manner i=
+n the full article: <a href=3D"https://fff97757.click.convertkit-mail2.com/=
+o8un9w604wcqh6xr27rivhqzd58rraohq4ell/08hwh9h2n0no33bl/aHR0cHM6Ly93d3cuZGFp=
+bHlkb3Nlb2Zkcy5jb20vZm9ybXVsYXRpbmctYW5kLWltcGxlbWVudGluZy10aGUtdC1zbmUtYWx=
+nb3JpdGhtLWZyb20tc2NyYXRjaC8=3D" target=3D"_blank" class=3D"ck-link" rel=3D=
+"noopener noreferrer" style=3D"color:#255bee" url-id=3D"1823621659"><strong=
+>Formulating and Implementing the t-SNE Algorithm From Scratch</strong></a>=
+.<a href=3D"https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27r=
+ivhqzd58rraohq4ell/08hwh9h2n0no33bl/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20=
+vZm9ybXVsYXRpbmctYW5kLWltcGxlbWVudGluZy10aGUtdC1zbmUtYWxnb3JpdGhtLWZyb20tc2=
+NyYXRjaC8=3D" target=3D"_blank" class=3D"ck-link" rel=3D"noopener noreferre=
+r" style=3D"color:#255bee" url-id=3D"1823621659">=E2=80=8B</a>=E2=80=8B</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">This article covers:</p>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>The limitations of PCA.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>The entire end-to-end working of the SNE algorithm (an earlier vers=
+ion of t-SNE).</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>What does SNE try to optimize?</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>What are local and global structures?</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Understanding the idea of <code>perplexity</code> visually.</span><=
+/li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>The limitations of the SNE algorithm.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>How is t-SNE different from SNE?</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Advanced optimization methods used in t-SNE.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Implementing the entire t-SNE algorithm by only using NumPy.</span>=
+</li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>A practice Jupyter notebook for you to implement t-SNE yourself.</s=
+pan></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Understanding some potential gaps in t-SNE and how to possibly impr=
+ove it.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>PCA vs. t-SNE comparison.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Limitations of t-SNE.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Why is <code>perplexity</code> the most important hyperparameter of=
+ t-SNE?</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Important takeaways for using t-SNE.</span></li>
+</ul>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Similar to this, we also formulated the PCA algorithm from sc=
+ratch here: <a href=3D"https://fff97757.click.convertkit-mail2.com/o8un9w60=
+4wcqh6xr27rivhqzd58rraohq4ell/8ghqhohowew0mrbk/aHR0cHM6Ly93d3cuZGFpbHlkb3Nl=
+b2Zkcy5jb20vZm9ybXVsYXRpbmctdGhlLXByaW5jaXBhbC1jb21wb25lbnQtYW5hbHlzaXMtYWx=
+nb3JpdGhtLWZyb20tc2NyYXRjaC8=3D" target=3D"_blank" class=3D"ck-link" rel=3D=
+"noopener noreferrer" style=3D"color:#255bee" url-id=3D"1823621660">=E2=80=
+=8B<strong>Formulating the PCA Algorithm From Scratch =E2=86=92</strong>=E2=
+=80=8B</a>=E2=80=8B</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">=F0=9F=91=89 Over to you: Can you identify a bottleneck in th=
+e t-SNE algorithm?</p>
+</div></div></td>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+</tr></tbody></table>
+<div><!--[if mso]><br /><br /><![endif]--></div>
+</center></div>
+<div class=3D"ck-section" style=3D"margin:0px auto 20px auto"><center>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separat=
+e;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;marg=
+in:0 auto;max-width:640px"><tbody><tr>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+<td width=3D"640" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertic=
+al-align:top;border-radius:6px 6px 6px 6px;border:solid 2px #000000;box-siz=
+ing:border-box;mso-padding-alt:0px 12px 0px 12px"><div class=3D"ck-inner-se=
+ction ck-padding-left-mobile-friendly ck-padding-right-mobile-friendly" sty=
+le=3D"padding:0px 12px 0px 12px"><div style=3D"margin-left:auto;margin-righ=
+t:auto">
+<h3 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-size:1.17em;margin:1em 0;font-family:-apple-system, BlinkMacSystemFont, sa=
+ns-serif;font-size:15px;color:#838383;font-weight:400;line-height:1.5;text-=
+transform:uppercase;margin-top:9px;margin-bottom:0" class=3D""><strong>MCP<=
+/strong></h3>
+<h2 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-size:1.5em;margin:1em 0;font-family:Arial, -apple-system, BlinkMacSystemFo=
+nt, sans-serif;font-size:22px;color:#1a1a1a;font-weight:400;line-height:1.5=
+;margin-top:1px;margin-bottom:10px" class=3D"">=E2=80=8B<a href=3D"https://=
+fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/v=
+qh3hrhom2mxzqhg/aHR0cHM6Ly9naXRodWIuY29tL21jcC11c2UvbWNwLXVzZQ=3D=3D" targe=
+t=3D"_blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"color:#=
+255bee" url-id=3D"1823621661"><strong>Connect any LLM to any MCP server</st=
+rong></a>=E2=80=8B</h2>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Most developers interact with MCPs only via Claude/Cursor.</p=
+>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">But you can also connect your regular LLMs to an MCP server.<=
+/p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">=E2=80=8B<a href=3D"https://fff97757.click.convertkit-mail2.c=
+om/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/vqh3hrhom2mxzqhg/aHR0cHM6Ly9naXRod=
+WIuY29tL21jcC11c2UvbWNwLXVzZQ=3D=3D" target=3D"_blank" class=3D"ck-link" re=
+l=3D"noopener noreferrer" style=3D"color:#255bee" url-id=3D"1823621661"><st=
+rong>mcp-use</strong></a><strong> </strong>(open-source) lets you connect a=
+ny LLM to any MCP server &amp; build custom MCP Agents, without using close=
+d-source apps like Cursor/Claude.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Below, we connected Stagehand MCP to Qwen 3 for browser acces=
+s.</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!-khI!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe8e=
+c2902-b3fb-4635-be5c-8b6ba77dc797_1277x998.png" alt=3D"" width=3D"800" heig=
+ht=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line-=
+height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none;=
+-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4px=
+;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">This requires just three simple steps:</p>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Import the MCPAgent and MCPClient classes from mcp-use.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Define MCP config (like you do in Cursor/Claude).</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Create an Agent by specifying the LLM and the Client created using =
+the MCP config.</span></li>
+</ul>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Done!</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Now, when you run the Agent, it will invoke the MCP tools jus=
+t as Agents in Cursor/Claude do.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Key features of mcp-use:</p>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Compatible with Ollama, LangChain, etc.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Run MCP servers in a sandboxed environment.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Connect to multiple MCP servers simultaneously.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Perform asynchronous streaming of Agent's output.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Restrict specific tools from the MCP server if needed.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Use the built-in debugging mode to diagnose any issues.</span></li>
+</ul>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Moreover, one of the latest updates also lets you display MCP=
+ outputs as visual elements:</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:100%;widt=
+h:100%"><div style=3D"display:block"><img src=3D"https://substackcdn.com/im=
+age/fetch/$s_!92Bz!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/=
+https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F10aa=
+510b-0992-4a42-b4a0-27b5bb10f404_1124x1124.png" alt=3D"" width=3D"100%" hei=
+ght=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;line=
+-height:100%;outline:none;-webkit-text-decoration:none;text-decoration:none=
+;-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4p=
+x;width:100%;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">The way mcp-use implements this is that you can create React =
+components that automatically:</p>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Register as MCP tools (callable by Claude/ChatGPT)</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Render as interactive widgets in ChatGPT</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Support a full React ecosystem (Tailwind, libraries, hooks)</span><=
+/li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Hot reload during development</span></li>
+</ul>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">We'll cover this in more detail in a hands-on demo early next=
+ week. We have built a UI-rich MCP Amazon Support Agent that scrapes Amazon=
+ Listings and displays them with insights right inside ChatGPT:</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://embed.filekitcdn.=
+com/e/k7YHPN24SoxyM8nGKZnDxa/gZP8EA8oZPqGUvgDHmsdZ7/email" width=3D"800" he=
+ight=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;lin=
+e-height:100%;outline:none;-webkit-text-decoration:none;text-decoration:non=
+e;-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4=
+px;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">In the meantime:</p>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:0">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>=E2=80=8B<a href=3D"https://fff97757.click.convertkit-mail2.com/o8u=
+n9w604wcqh6xr27rivhqzd58rraohq4ell/l2hehmhlq5q08pu6/aHR0cHM6Ly9tY3AtdXNlLmN=
+vbS9kb2NzL3R5cGVzY3JpcHQvc2VydmVyL3VpLXdpZGdldHM=3D" target=3D"_blank" clas=
+s=3D"ck-link" rel=3D"noopener noreferrer" style=3D"color:#255bee" url-id=3D=
+"1823621662"><strong>You can learn more UI widgets in the docs here =E2=86=
+=92</strong></a>=E2=80=8B</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>=E2=80=8B<a href=3D"https://fff97757.click.convertkit-mail2.com/o8u=
+n9w604wcqh6xr27rivhqzd58rraohq4ell/vqh3hrhom2mxzqhg/aHR0cHM6Ly9naXRodWIuY29=
+tL21jcC11c2UvbWNwLXVzZQ=3D=3D" target=3D"_blank" class=3D"ck-link" rel=3D"n=
+oopener noreferrer" style=3D"color:#255bee" url-id=3D"1823621661"><strong>H=
+ere=E2=80=99s the mcp-use GitHub repo =E2=86=92</strong></a>=E2=80=8B</span=
+></li>
+</ul>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Thanks for reading!</p>
+</div></div></td>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+</tr></tbody></table>
+<div><!--[if mso]><br /><br /><![endif]--></div>
+</center></div>
+<div class=3D"ck-section" style=3D"margin:15px auto 15px auto"><center>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separat=
+e;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;marg=
+in:0 auto;max-width:640px"><tbody><tr>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+<td width=3D"640" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertic=
+al-align:top;background-color:#000000;border-radius:6px 6px 6px 6px;border:=
+solid 2px #000000;box-sizing:border-box;mso-padding-alt:0px 12px 0px 12px" =
+bgcolor=3D"#000000"><div class=3D"ck-inner-section ck-padding-left-mobile-f=
+riendly ck-padding-right-mobile-friendly" style=3D"padding:0px 12px 0px 12p=
+x"><div style=3D"margin-left:auto;margin-right:auto;max-width:640px"><p sty=
+le=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, serif;fon=
+t-size:25px;color:#ffffff;font-weight:400;line-height:1.5;text-align:center=
+;margin-top:0;margin-bottom:0" class=3D""><strong><span style=3D"padding-to=
+p:0.1em;padding-bottom:0.1em;background-color:#000000;border-radius:3px">TH=
+AT'S A WRAP</span></strong></p></div></div></td>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+</tr></tbody></table>
+<div><!--[if mso]><br /><br /><![endif]--></div>
+</center></div>
+<div class=3D"ck-section" style=3D"margin:0px auto 20px auto"><center>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separat=
+e;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;marg=
+in:0 auto;max-width:640px"><tbody><tr>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+<td width=3D"640" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertic=
+al-align:top;border-radius:6px 6px 6px 6px;border:solid 2px #000000;box-siz=
+ing:border-box;mso-padding-alt:0px 12px 0px 12px"><div class=3D"ck-inner-se=
+ction ck-padding-left-mobile-friendly ck-padding-right-mobile-friendly" sty=
+le=3D"padding:0px 12px 0px 12px"><div style=3D"margin-left:auto;margin-righ=
+t:auto"><div>
+<!--[if mso]><style>.button-table { padding: 12px 0 }</style><![endif]--><t=
+able cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separate;=
+line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;margin=
+:0 auto"><tbody><tr><td style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;=
+vertical-align:top"><table class=3D"ck-layout-block" width=3D"100%" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"transparent" style=3D=
+"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-table-rs=
+pace:0pt;padding:0px 0px 0px 0px;margin:0px 0px 0px 0px;border-radius:0px;o=
+verflow:hidden"><tbody><tr><td as=3D"td" class=3D"ck-column ck-column-1" wi=
+dth=3D"100%" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertical-al=
+ign:top;background-size:cover;background-position:center;border-radius:0px;=
+box-sizing:border-box;vertical-align:top"><div style=3D"padding:0px 0px 0px=
+ 0px">
+<h3 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-size:1.17em;margin:1em 0;font-family:-apple-system, BlinkMacSystemFont, sa=
+ns-serif;font-size:15px;color:#838383;font-weight:400;line-height:1.5;margi=
+n-top:9px;margin-bottom:0" class=3D""><strong>NO-FLUFF RESOURCES TO...</str=
+ong></h3>
+<h2 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-size:1.5em;margin:1em 0;font-family:-apple-system, BlinkMacSystemFont, san=
+s-serif;font-size:22px;color:#353535;font-weight:400;line-height:1.5;margin=
+-top:0;margin-bottom:0" class=3D"">=E2=80=8B<a href=3D"https://fff97757.cli=
+ck.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/m2h7h5h32k2gd=
+rim/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbWVtYmVyc2hpcA=3D=3D" target=3D=
+"_blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"color:#255b=
+ee" url-id=3D"1823621663"><strong><u>Succeed in AI Engineering roles</u></s=
+trong></a>=E2=80=8B</h2>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://embed.filekitcdn.=
+com/e/k7YHPN24SoxyM8nGKZnDxa/683uBVwXDYZkjh2dBukvNZ/email" width=3D"800" he=
+ight=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;lin=
+e-height:100%;outline:none;-webkit-text-decoration:none;text-decoration:non=
+e;-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4=
+px;width:800px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+3px;margin-bottom:3px" class=3D"">All businesses care about <em>impact</em>=
+. That=E2=80=99s it!</p>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:3px;margin-bottom:3px">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Can you reduce costs?</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Drive revenue?</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Can you scale ML models?</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Predict trends before they happen?</span></li>
+</ul>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+3px;margin-bottom:3px" class=3D"">We have discussed several other topics (w=
+ith implementations) in the past that align with such topics.</p>
+<!--[if !mso]>--><table width=3D"100%" style=3D"border-collapse:separate;li=
+ne-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt"><tbody><tr><td ali=
+gn=3D"center" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertical-a=
+lign:top"><a class=3D"email-button" href=3D"https://fff97757.click.convertk=
+it-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/m2h7h5h32k2gdrim/aHR0cHM=
+6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbWVtYmVyc2hpcA=3D=3D" target=3D"_blank" re=
+l=3D"noopener noreferrer" style=3D"border:0 none;margin-bottom:0.5em;backgr=
+ound-color:#F36212;color:#ffffff;border-radius:50px;font-family:-apple-syst=
+em,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen-Sans,Ubuntu,Cantarell,'Helve=
+tica Neue',sans-serif;border-color:#0095f9;background-color:#0095f9;box-siz=
+ing:border-box;border-style:solid;color:#ffffff;display:inline-block;text-a=
+lign:center;text-decoration:none;padding:12px 20px;margin-top:8px;margin-bo=
+ttom:8px;font-size:16px;border-top-width:0;border-right-width:0;border-bott=
+om-width:0;border-left-width:0;border-radius:6px 6px 6px 6px" url-id=3D"182=
+3621663"><strong>Master full-stack AI engineering</strong></a></td></tr></t=
+body></table>
+<!--<![endif]--><!--[if mso]><table class=3D"button-table" width=3D"100%" b=
+order=3D"0" cellSpacing=3D"0" cellPadding=3D"0" style=3D"margin-top:8px;mar=
+gin-bottom:8px"><tr><td align=3D"center"><table border=3D"0" cellSpacing=3D=
+"0" cellPadding=3D"0"><tr><td align=3D"center" bgcolor=3D"#0095f9" style=3D=
+"background-color:#0095f9;overflow:hidden;padding:12px 20px"><a class=3D"em=
+ail-button" href=3D"https://www.dailydoseofds.com/membership" target=3D"_bl=
+ank" rel=3D"noopener noreferrer" style=3D"background-color:inherit;display:=
+inline-block;text-decoration:none;margin:0;color:#ffffff;font-size:16px" da=
+ta-ck-element=3D"button"><strong>Master full-stack AI engineering</strong><=
+/a></td></tr></table></td></tr></table><![endif]--><p style=3D"margin:1em 0=
+;font-family:Charter, Georgia, Times New Roman, serif;font-size:17px;color:=
+#353535;font-weight:400;line-height:1.5;margin-top:3px;margin-bottom:3px" c=
+lass=3D"">Here are some of them:</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"border-collapse:separate;line-height:1.5;mso-table-lspace:0pt;mso-tabl=
+e-rspace:0pt;text-align:center;table-layout:fixed;float:none" class=3D"emai=
+l-image"><tbody><tr><td align=3D"center" style=3D"mso-table-lspace:0pt;mso-=
+table-rspace:0pt;vertical-align:top"><figure style=3D"margin:1em 0;margin-t=
+op:12px;margin-bottom:12px;margin-left:0;margin-right:0;max-width:524px;wid=
+th:100%"><div style=3D"display:block"><img src=3D"https://embed.filekitcdn.=
+com/e/k7YHPN24SoxyM8nGKZnDxa/aRSmdC29LAMu3nJxFCjPau/email" width=3D"524" he=
+ight=3D"auto" style=3D"border:0 none;display:block;border:0;height:auto;lin=
+e-height:100%;outline:none;-webkit-text-decoration:none;text-decoration:non=
+e;-ms-interpolation-mode:bicubic;max-width:100%;border-radius:4px 4px 4px 4=
+px;width:524px;height:auto;object-fit:contain"></div>
+<figcaption style=3D"margin-top:0.4em;font-size:0.8em;text-align:center;dis=
+play:none">=E2=80=8B</figcaption></figure></td></tr></tbody></table>
+<ul class=3D"unordered_list" style=3D"margin:1em 0;margin-left:1em;padding:=
+0;list-style-position:outside !important;font-family:Charter, Georgia, Time=
+s New Roman, serif;font-size:17px;color:#353535;font-weight:400;line-height=
+:1.5;text-align:left;margin-top:3px;margin-bottom:3px">
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn MLOps from first principles to production in this <a href=3D"=
+https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rrao=
+hq4ell/dpheh0hedzd4pzhm/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbWxvcHMtY3J=
+hc2gtY291cnNlLXBhcnQtMS8=3D" target=3D"_blank" class=3D"ck-link" rel=3D"noo=
+pener noreferrer" style=3D"color:#255bee" url-id=3D"1823621664"><strong>cra=
+sh course with 18 parts =E2=86=92</strong></a>=E2=80=8B</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn everything about MCPs in this <a href=3D"https://fff97757.cli=
+ck.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/e0hph7h7m9mpr=
+pt8/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbW9kZWwtY29udGV4dC1wcm90b2NvbC1=
+jcmFzaC1jb3Vyc2UtcGFydC0xLw=3D=3D" target=3D"_blank" class=3D"ck-link" rel=
+=3D"noopener noreferrer" style=3D"color:#255bee" url-id=3D"1823621665"><str=
+ong>crash course with 9 parts =E2=86=92</strong></a>=E2=80=8B</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn how to build Agentic systems in <a href=3D"https://fff97757.c=
+lick.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/7qh7h8h9dvd=
+kn6bz/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vYWktYWdlbnRzLWNyYXNoLWNvdXJzZ=
+S1wYXJ0LTEtd2l0aC1pbXBsZW1lbnRhdGlvbi8=3D" target=3D"_blank" class=3D"ck-li=
+nk" rel=3D"noopener noreferrer" style=3D"color:#255bee" url-id=3D"182362166=
+6"><strong>a crash course with 14 parts</strong></a>.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn how to build real-world RAG apps, evaluate, and scale them in=
+ <a href=3D"https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27r=
+ivhqzd58rraohq4ell/owhkhqhwx3xkqnbv/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20=
+vYS1jcmFzaC1jb3Vyc2Utb24tYnVpbGRpbmctcmFnLXN5c3RlbXMtcGFydC0xLXdpdGgtaW1wbG=
+VtZW50YXRpb25zLw=3D=3D" target=3D"_blank" class=3D"ck-link" rel=3D"noopener=
+ noreferrer" style=3D"color:#255bee" url-id=3D"1823621667"><strong>this cra=
+sh course</strong></a>.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn sophisticated graph architectures and how to train them on gr=
+aph data in <a href=3D"https://fff97757.click.convertkit-mail2.com/o8un9w60=
+4wcqh6xr27rivhqzd58rraohq4ell/z2hghnhe5954lrtp/aHR0cHM6Ly93d3cuZGFpbHlkb3Nl=
+b2Zkcy5jb20vYS1jcmFzaC1jb3Vyc2Utb24tZ3JhcGgtbmV1cmFsLW5ldHdvcmtzLWltcGxlbWV=
+udGF0aW9uLWluY2x1ZGVkLw=3D=3D" target=3D"_blank" class=3D"ck-link" rel=3D"n=
+oopener noreferrer" style=3D"color:#255bee" url-id=3D"1823621668"><strong>t=
+his crash course</strong></a>.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>So many real-world NLP systems rely on pairwise context scoring. Le=
+arn scalable approaches <a href=3D"https://fff97757.click.convertkit-mail2.=
+com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/p8heh9h4rkr3qlaq/aHR0cHM6Ly93d3cu=
+ZGFpbHlkb3Nlb2Zkcy5jb20vYmktZW5jb2RlcnMtYW5kLWNyb3NzLWVuY29kZXJzLWZvci1zZW5=
+0ZW5jZS1wYWlyLXNpbWlsYXJpdHktc2NvcmluZy1wYXJ0LTEv" target=3D"_blank" class=
+=3D"ck-link" rel=3D"noopener noreferrer" style=3D"color:#255bee" url-id=3D"=
+1823621669"><strong>here</strong></a>.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn how to run large models on small devices using <a href=3D"htt=
+ps://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4=
+ell/x0hph6hek8krq7s5/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vcXVhbnRpemF0aW=
+9uLW9wdGltaXplLW1sLW1vZGVscy10by1ydW4tdGhlbS1vbi10aW55LWhhcmR3YXJlLw=3D=3D"=
+ target=3D"_blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"c=
+olor:#255bee" url-id=3D"1823621670"><strong>Quantization techniques</strong=
+></a>.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn how to generate prediction intervals or sets with strong stat=
+istical guarantees for increasing trust using <a href=3D"https://fff97757.c=
+lick.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/6qheh8hlxvx=
+k9pao/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vY29uZm9ybWFsLXByZWRpY3Rpb25zL=
+WJ1aWxkLWNvbmZpZGVuY2UtaW4teW91ci1tbC1tb2RlbHMtcHJlZGljdGlvbnMv" target=3D"=
+_blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"color:#255be=
+e" url-id=3D"1823621671"><strong>Conformal Predictions</strong></a>.</span>=
+</li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn how to identify causal relationships and answer business ques=
+tions using causal inference in <a href=3D"https://fff97757.click.convertki=
+t-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/kkhmh6hnzgzdxlul/aHR0cHM6=
+Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vYS1jcmFzaC1jb3Vyc2Utb24tY2F1c2FsaXR5LXBhcnQ=
+tMS8=3D" target=3D"_blank" class=3D"ck-link" rel=3D"noopener noreferrer" st=
+yle=3D"color:#255bee" url-id=3D"1823621672"><strong>this crash course</stro=
+ng></a>.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn how to scale and implement ML model training in this <a href=
+=3D"https://fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58=
+rraohq4ell/58hvh7hg3p3v6gc6/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vaG93LXR=
+vLXNjYWxlLW1vZGVsLXRyYWluaW5nLw=3D=3D" target=3D"_blank" class=3D"ck-link" =
+rel=3D"noopener noreferrer" style=3D"color:#255bee" url-id=3D"1823621673"><=
+strong>practical guide</strong></a>.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn techniques to reliably <a href=3D"https://fff97757.click.conv=
+ertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/25h2hoh3lrlvm4t3/aHR=
+0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vNS1tdXN0LWtub3ctd2F5cy10by10ZXN0LW1sLW=
+1vZGVscy1pbi1wcm9kdWN0aW9uLWltcGxlbWVudGF0aW9uLWluY2x1ZGVkLw=3D=3D" target=
+=3D"_blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"color:#2=
+55bee" url-id=3D"1823621674"><strong>test new models in production</strong>=
+</a>.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn how to build privacy-first ML systems using <a href=3D"https:=
+//fff97757.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell=
+/qvh8h7hdege7knil/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vZmVkZXJhdGVkLWxlY=
+XJuaW5nLWEtY3JpdGljYWwtc3RlcC10b3dhcmRzLXByaXZhY3ktcHJlc2VydmluZy1tYWNoaW5l=
+LWxlYXJuaW5nLw=3D=3D" target=3D"_blank" class=3D"ck-link" rel=3D"noopener n=
+oreferrer" style=3D"color:#255bee" url-id=3D"1823621675"><strong>Federated =
+Learning</strong></a>.</span></li>
+<li class=3D"list_item" style=3D"padding:0 0 0 1em;margin:0;margin-left:1em=
+"><span>Learn 6 techniques with implementation to <a href=3D"https://fff977=
+57.click.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/g3hnh5h=
+mg7gdqxbr/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbW9kZWwtY29tcHJlc3Npb24tY=
+S1jcml0aWNhbC1zdGVwLXRvd2FyZHMtZWZmaWNpZW50LW1hY2hpbmUtbGVhcm5pbmcv" target=
+=3D"_blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"color:#2=
+55bee" url-id=3D"1823621676"><strong>compress ML models</strong></a>.</span=
+></li>
+</ul>
+<!--[if !mso]>--><table width=3D"100%" style=3D"border-collapse:separate;li=
+ne-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt"><tbody><tr><td ali=
+gn=3D"center" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertical-a=
+lign:top"><a class=3D"email-button" href=3D"https://fff97757.click.convertk=
+it-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/m2h7h5h32k2gdrim/aHR0cHM=
+6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbWVtYmVyc2hpcA=3D=3D" target=3D"_blank" re=
+l=3D"noopener noreferrer" style=3D"border:0 none;margin-bottom:0.5em;backgr=
+ound-color:#F36212;color:#ffffff;border-radius:50px;font-family:-apple-syst=
+em,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen-Sans,Ubuntu,Cantarell,'Helve=
+tica Neue',sans-serif;border-color:#0095f9;background-color:#0095f9;box-siz=
+ing:border-box;border-style:solid;color:#ffffff;display:inline-block;text-a=
+lign:center;text-decoration:none;padding:12px 20px;margin-top:8px;margin-bo=
+ttom:8px;font-size:16px;border-top-width:0;border-right-width:0;border-bott=
+om-width:0;border-left-width:0;border-radius:6px 6px 6px 6px" url-id=3D"182=
+3621663"><strong>Master full-stack AI engineering</strong></a></td></tr></t=
+body></table>
+<!--<![endif]--><!--[if mso]><table class=3D"button-table" width=3D"100%" b=
+order=3D"0" cellSpacing=3D"0" cellPadding=3D"0" style=3D"margin-top:8px;mar=
+gin-bottom:8px"><tr><td align=3D"center"><table border=3D"0" cellSpacing=3D=
+"0" cellPadding=3D"0"><tr><td align=3D"center" bgcolor=3D"#0095f9" style=3D=
+"background-color:#0095f9;overflow:hidden;padding:12px 20px"><a class=3D"em=
+ail-button" href=3D"https://www.dailydoseofds.com/membership" target=3D"_bl=
+ank" rel=3D"noopener noreferrer" style=3D"background-color:inherit;display:=
+inline-block;text-decoration:none;margin:0;color:#ffffff;font-size:16px" da=
+ta-ck-element=3D"button"><strong>Master full-stack AI engineering</strong><=
+/a></td></tr></table></td></tr></table><![endif]--><p style=3D"margin:1em 0=
+;font-family:Charter, Georgia, Times New Roman, serif;font-size:17px;color:=
+#353535;font-weight:400;line-height:1.5;margin-top:3px;margin-bottom:3px" c=
+lass=3D"">All these resources will help you cultivate key skills that busin=
+esses and companies care about the most.</p>
+</div></td></tr></tbody></table></td></tr></tbody></table>=E2=80=8B</div></=
+div></div></td>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+</tr></tbody></table>
+<div><!--[if mso]><br /><br /><![endif]--></div>
+</center></div>
+<div class=3D"ck-section" style=3D"margin:0px auto 20px auto"><center>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separat=
+e;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;marg=
+in:0 auto;max-width:640px"><tbody><tr>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+<td width=3D"640" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertic=
+al-align:top;border-radius:6px 6px 6px 6px;border:solid 2px #000000;box-siz=
+ing:border-box;mso-padding-alt:0px 12px 0px 12px"><div class=3D"ck-inner-se=
+ction ck-padding-left-mobile-friendly ck-padding-right-mobile-friendly" sty=
+le=3D"padding:0px 12px 0px 12px"><div style=3D"margin-left:auto;margin-righ=
+t:auto">
+<h3 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-size:1.17em;margin:1em 0;font-family:-apple-system, BlinkMacSystemFont, sa=
+ns-serif;font-size:15px;color:#838383;font-weight:400;line-height:1.5;text-=
+transform:uppercase;margin-top:9px;margin-bottom:0" class=3D""><strong>SPON=
+SOR US</strong></h3>
+<h2 style=3D"font-weight:bold;font-style:normal;font-size:1em;margin:0;font=
+-size:1.5em;margin:1em 0;font-family:Arial, -apple-system, BlinkMacSystemFo=
+nt, sans-serif;font-size:22px;color:#1a1a1a;font-weight:400;line-height:1.5=
+;text-transform:uppercase;margin-top:1px;margin-bottom:10px" class=3D""><st=
+rong>ADVERTISE TO 900k+ Data Professionals</strong></h2>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D"">Our newsletter puts your products and services directly in fr=
+ont of an audience that matters =E2=80=94 thousands of leaders, senior data=
+ scientists, machine learning engineers, data analysts, etc., around the wo=
+rld.</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:400;line-height:1.5;margin-top:=
+0" class=3D""><strong>Get in touch today by replying to this email.</strong=
+></p>
+</div></div></td>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+</tr></tbody></table>
+<div><!--[if mso]><br /><br /><![endif]--></div>
+</center></div>
+<div class=3D"ck-section" style=3D"margin:0px auto 20px auto"><center>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separat=
+e;line-height:1.5;mso-table-lspace:0pt;mso-table-rspace:0pt;width:100%;marg=
+in:0 auto;max-width:640px"><tbody><tr>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+<td width=3D"640" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertic=
+al-align:top;background-color:#000000;border-radius:6px 6px 6px 6px;border:=
+solid 2px #000000;box-sizing:border-box;mso-padding-alt:0px 12px 0px 12px" =
+bgcolor=3D"#000000"><div class=3D"ck-inner-section ck-padding-left-mobile-f=
+riendly ck-padding-right-mobile-friendly" style=3D"padding:0px 12px 0px 12p=
+x"><div style=3D"margin-left:auto;margin-right:auto">
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:700;line-height:1.5;text-align:=
+center;margin-top:24px;margin-bottom:24px" class=3D""><span style=3D"color:=
+#ffffff">Today=E2=80=99s email was brought to you by Avi Chawla and Akshay =
+Pachaar.</span></p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:700;line-height:1.5;text-align:=
+center;margin-top:24px;margin-bottom:24px" class=3D"">=E2=80=8B<a href=3D"h=
+ttps://preferences.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4e=
+ll" target=3D"_blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=
+=3D"color:#9dd7ff"><span style=3D"color:#9dd7ff">Update your profile</span>=
+</a> <span style=3D"color:#ffffff">|</span> <a href=3D"https://fff97757.uns=
+ubscribe.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell" target=
+=3D"_blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"color:#9=
+dd7ff"><span style=3D"color:#9dd7ff">Unsubscribe</span></a>=E2=80=8B</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:700;line-height:1.5;text-align:=
+center;margin-top:24px;margin-bottom:24px" class=3D""><span style=3D"color:=
+#ffffff">Looking for more? Unlock our </span><a href=3D"https://fff97757.cl=
+ick.convertkit-mail2.com/o8un9w604wcqh6xr27rivhqzd58rraohq4ell/wnh2hghqm9m5=
+epc7/aHR0cHM6Ly93d3cuZGFpbHlkb3Nlb2Zkcy5jb20vbWVtYmVyc2hpcC8=3D" target=3D"=
+_blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"color:#9dd7f=
+f" url-id=3D"1823621657"><u><span style=3D"color:#9dd7ff">premium DS/ML res=
+ources</span></u></a><span style=3D"color:#ffffff">.</span></p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:700;line-height:1.5;text-align:=
+center;margin-top:24px;margin-bottom:24px" class=3D"">=E2=80=8B</p>
+<p style=3D"margin:1em 0;font-family:Charter, Georgia, Times New Roman, ser=
+if;font-size:17px;color:#353535;font-weight:700;line-height:1.5;text-align:=
+center;margin-top:24px;margin-bottom:24px" class=3D""><span style=3D"color:=
+#ffffff">=C2=A9 2026 Daily Dose of Data Science</span></p>
+</div></div></td>
+<td contenteditable=3D"false" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;vertical-align:top"></td>
+</tr></tbody></table>
+<div><!--[if mso]><br /><br /><![endif]--></div>
+</center></div>
+</td></tr></tbody></table></div></td>
+<td style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;vertical-align:top">=
+</td>
+</tr></tbody></table></div>
+<!-- -->
+<img src=3D"https://fff97757.open.convertkit-mail2.com/o8un9w604wcqh6xr27ri=
+vhqzd58rraohq4ell" alt=3D"" style=3D"border:0 none;display:block;border:0;h=
+eight:auto;line-height:100%;outline:none;-webkit-text-decoration:none;text-=
+decoration:none;-ms-interpolation-mode:bicubic;max-width:100%">
+</body>
+</html>
+
+--0f17008e8b98280731eba600f14879b3196ab2dc1e57979689c2c2556fae--
