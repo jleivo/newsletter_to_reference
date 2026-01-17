@@ -1,0 +1,4 @@
+{
+  "vault_url": "http://localhost:8200",
+  "secret_path": "secret/data/newsletter_bot"
+}
